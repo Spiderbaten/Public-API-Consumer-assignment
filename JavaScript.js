@@ -100,4 +100,63 @@ async function getRecipes() {
   }
 }
 
+async function getRandomRecipe() {
+  try {
+    const response = await fetch(`${API_URL}/random.php`);
+    if (!response.ok) {
+      throw new Error("Could not load the random recipe.");
+    }
+
+    const data = await response.json();
+    const recipe = data.meals?.[0];
+    if (!recipe) return;
+
+    const heroText = document.querySelector(".hero-text-content");
+    const heroImage = document.querySelector(".hero-section img");
+    heroText.querySelector(".hero-recipe-info")?.remove();
+
+    const recipeInfo = document.createElement("div");
+    recipeInfo.className = "hero-recipe-info";
+
+    const title = document.createElement("h2");
+    title.textContent = recipe.strMeal;
+
+    const details = document.createElement("p");
+    details.textContent = [recipe.strArea, recipe.strCategory]
+      .filter(Boolean)
+      .join(" · ");
+
+    const description = document.createElement("p");
+    const instructions = (
+      recipe.strInstructions || "A delicious recipe to try."
+    )
+      .replace(/\s+/g, " ")
+      .trim();
+    description.textContent =
+      instructions.length > 150
+        ? `${instructions.slice(0, 150).replace(/\s+\S*$/, "")}…`
+        : instructions;
+
+    const buttons = document.createElement("div");
+    buttons.className = "hero-buttons";
+
+    const viewButton = document.createElement("span");
+    viewButton.className = "hero-button";
+    viewButton.textContent = "View recipe";
+
+    const anotherButton = document.createElement("span");
+    anotherButton.className = "hero-button hero-button-secondary";
+    anotherButton.textContent = "Show another";
+
+    buttons.append(viewButton, anotherButton);
+    recipeInfo.append(title, details, description, buttons);
+    heroText.append(recipeInfo);
+    heroImage.src = recipe.strMealThumb;
+    heroImage.alt = recipe.strMeal;
+  } catch (error) {
+    console.error("Error fetching the random recipe:", error);
+  }
+}
+
 getRecipes();
+getRandomRecipe();

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recipe Stuff</title>
+    <title>The Kitchen Archive</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,19 +14,28 @@
   </head>
   <body>
     <header>
-      <h1>Recipe stuff</h1>
+      <h1>The Kitchen Archive</h1>
 
       <div class="search">Search...</div>
 
+      <div class="profile"></div>
+
       <nav>
-        <span>Recipes</span>
-        <span>Categories</span>
-        <span>Random Recipe</span>
-        <span>Favorites</span>
+        <a href="">Recipes</a>
+        <a href="">Categories</a>
+        <a href="">Recipe of the day</a>
+        <a href="">Favorites</a>
       </nav>
     </header>
 
-    <section class="recipe-section">
+    <section id="recipe-of-the-day" class="hero-section">
+      <div class="hero-text-content">
+        <p>RANDOM PICK OF THE MOMENT</p>
+      </div>
+      <img src="" alt="" />
+    </section>
+
+    <section id="recipes" class="recipe-section">
       <h2>Recipes A–Z</h2>
       <div id="recipe-container" class="recipe-conteiner"></div>
       <button id="show-more-button" class="show-more-button" type="button">

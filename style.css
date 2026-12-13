@@ -22,6 +22,7 @@ body {
 }
 h1 {
   margin: 0%;
+  font-family: Fraunces, Georgia, serif;
 }
 h3 {
   font-family: Fraunces, Georgia, serif;
@@ -30,13 +31,39 @@ h3 {
 }
 a {
   text-decoration: none;
+  color: var(--text);
+}
+a:hover {
+  text-decoration: underline;
   color: var(--link);
 }
 /* #endregion */
 
 /* #region header */
 header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem 6rem;
   padding: var(--spacing);
+}
+
+.search {
+  flex: 0 1 30rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: #fffdfa;
+  color: var(--text-muted);
+  box-shadow: 0 0.2rem 0.7rem rgb(43 33 24 / 6%);
+}
+
+header nav {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: 1.5rem;
 }
 /* #endregion */
 
@@ -57,6 +84,7 @@ header {
   height: 100%;
   background-color: #fffdfa;
   border: 1px solid var(--border);
+  cursor: pointer;
   border-radius: 0.8rem;
   box-shadow: 0 0.2rem 0.7rem rgb(43 33 24 / 6%);
 }
@@ -113,7 +141,9 @@ header {
   font-size: 0.85rem;
   font-weight: 700;
 }
-
+.view-recipe-label:hover {
+  text-decoration: underline;
+}
 .recipe-card img {
   display: block;
   width: 100%;
@@ -132,4 +162,62 @@ header {
   background-color: var(--primary);
   color: #fff;
   font-weight: 700;
+}
+
+.hero-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--spacing);
+  padding: var(--spacing);
+  background-color: var(--hero);
+}
+
+.hero-text-content > p:first-child {
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.hero-recipe-info h2 {
+  margin: 0 0 0.5rem;
+  font-family: Fraunces, Georgia, serif;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.hero-button {
+  display: inline-block;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  background-color: var(--primary);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+}
+
+.hero-button-secondary {
+  background-color: transparent;
+  color: var(--primary);
+}
+
+.hero-section img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.8rem;
+  object-fit: cover;
+}
+
+@media (max-width: 700px) {
+  .hero-section {
+    grid-template-columns: 1fr;
+  }
 }
