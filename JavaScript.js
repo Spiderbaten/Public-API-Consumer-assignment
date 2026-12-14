@@ -121,10 +121,15 @@ async function getRandomRecipe() {
     const title = document.createElement("h2");
     title.textContent = recipe.strMeal;
 
-    const details = document.createElement("p");
-    details.textContent = [recipe.strArea, recipe.strCategory]
-      .filter(Boolean)
-      .join(" · ");
+    const details = document.createElement("div");
+    details.className = "recipe-tags";
+
+    [recipe.strArea, recipe.strCategory].filter(Boolean).forEach((detail) => {
+      const tag = document.createElement("span");
+      tag.className = "hero-tag";
+      tag.textContent = detail;
+      details.append(tag);
+    });
 
     const description = document.createElement("p");
     const instructions = (
@@ -140,11 +145,13 @@ async function getRandomRecipe() {
     const buttons = document.createElement("div");
     buttons.className = "hero-buttons";
 
-    const viewButton = document.createElement("span");
+    const viewButton = document.createElement("button");
+    viewButton.type = "button";
     viewButton.className = "hero-button";
     viewButton.textContent = "View recipe";
 
-    const anotherButton = document.createElement("span");
+    const anotherButton = document.createElement("button");
+    anotherButton.type = "button";
     anotherButton.className = "hero-button hero-button-secondary";
     anotherButton.textContent = "Show another";
 
