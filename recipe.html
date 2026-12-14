@@ -21,23 +21,19 @@
       <div class="header-top">
         <a href="index.html">The Kitchen Archive</a>
 
-        <label class="search">
-          <span class="material-symbols-outlined" aria-hidden="true"
-            >search</span
-          >
-          <input
-            type="search"
-            placeholder="Search recipes..."
-            aria-label="Search recipes"
-          />
-        </label>
+        <form class="search" action="browse_recipe.html" method="get">
+          <button class="search-button" type="submit" aria-label="Search">
+            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          </button>
+          <input type="search" name="q" placeholder="Search recipes..." aria-label="Search recipes" />
+        </form>
       </div>
 
       <nav>
-        <a href="">Recipes</a>
-        <a href="">Categories</a>
-        <a href="">Recipe of the day</a>
-        <a href="">Favorites</a>
+        <a href="browse_recipe.html">Recipes</a>
+        <a href="categories.html">Categories</a>
+        <a class="recipe-of-day-link" href="recipe.html?daily=1">Recipe of the day</a>
+        <a href="favorites.html">Favorites</a>
       </nav>
     </header>
 
@@ -133,6 +129,8 @@
       <p>Recipe data and images from TheMealDB</p>
     </footer>
 
+    <script src="daily.js"></script>
+    <script src="recipe-components.js"></script>
     <script src="recipe.js"></script>
   </body>
 </html>

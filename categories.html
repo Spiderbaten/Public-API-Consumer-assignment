@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Categories | The Kitchen Archive</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;icon_names=search,grocery,schedule,signal_cellular_alt,bookmark"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="header-top">
+        <a href="index.html">The Kitchen Archive</a>
+
+        <form class="search" action="browse_recipe.html" method="get">
+          <button class="search-button" type="submit" aria-label="Search">
+            <span class="material-symbols-outlined" aria-hidden="true"
+              >search</span
+            >
+          </button>
+          <input
+            type="search"
+            name="q"
+            placeholder="Search recipes..."
+            aria-label="Search recipes"
+          />
+        </form>
+      </div>
+
+      <nav>
+        <a href="browse_recipe.html">Recipes</a>
+        <a href="categories.html" aria-current="page">Categories</a>
+        <a class="recipe-of-day-link" href="recipe.html?daily=1"
+          >Recipe of the day</a
+        >
+        <a href="favorites.html">Favorites</a>
+      </nav>
+    </header>
+
+    <section class="recipe-section">
+      <h1>Categories</h1>
+      <div id="category-container" class="category-container"></div>
+    </section>
+
+    <footer>
+      <h4>The Kitchen Archive</h4>
+      <p>Recipe data and images from TheMealDB</p>
+    </footer>
+
+    <script src="daily.js"></script>
+    <script src="categories.js"></script>
+  </body>
+</html>
