@@ -1,5 +1,38 @@
 const API_URL = "https://www.themealdb.com/api/json/v1/1";
 const mealID = new URLSearchParams(window.location.search).get("id");
+const saveRecipeButton = document.getElementById("save-recipe-button");
+let savedRecipes = JSON.parse(localStorage.getItem("savedRecipes") || "[]");
+let isSaved = savedRecipes.includes(mealID);
+
+saveRecipeButton.classList.toggle("is-saved", isSaved);
+saveRecipeButton.setAttribute("aria-pressed", isSaved);
+saveRecipeButton.setAttribute(
+  "aria-label",
+  isSaved ? "Remove saved recipe" : "Save recipe",
+);
+
+function toggleSaveRecipe() {
+  if (isSaved) {
+    savedRecipes.splice(savedRecipes.indexOf(mealID), 1);
+  } else {
+    savedRecipes.push(mealID);
+  }
+
+  isSaved = !isSaved;
+  localStorage.setItem("savedRecipes", JSON.stringify(savedRecipes));
+  saveRecipeButton.classList.toggle("is-saved", isSaved);
+  saveRecipeButton.setAttribute("aria-pressed", isSaved);
+  saveRecipeButton.setAttribute(
+    "aria-label",
+    isSaved ? "Remove saved recipe" : "Save recipe",
+  );
+}
+
+saveRecipeButton.addEventListener("click", toggleSaveRecipe);
+
+document.getElementById("print-recipe-button").addEventListener("click", () => {
+  window.print();
+});
 
 async function showRecipe() {
   if (!mealID) return;
@@ -36,8 +69,6 @@ async function showRecipe() {
     const image = document.getElementById("recipe-intro-img");
     image.src = recipe.strMealThumb;
     image.alt = recipe.strMeal;
-
-    details.append(tag);
   } catch (error) {
     console.error("Could not load the recipe:", error);
   }

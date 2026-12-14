@@ -12,7 +12,7 @@
       rel="stylesheet"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=search"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;icon_names=search,grocery,schedule,signal_cellular_alt,bookmark,print,share"
       rel="stylesheet"
     />
   </head>
@@ -44,10 +44,75 @@
     <section class="recipe-intro-section">
       <div class="recipe-intro-text">
         <h1 id="title"></h1>
-        <div>About an hour</div>
-        <div id="ingred"></div>
+
+        <div class="rating">
+          <h3>★★★★☆</h3>
+          <p>185</p>
+        </div>
+        <div class="recipe-intro-info">
+          <div class="recipe-intro-item">
+            <span class="material-symbols-outlined" aria-hidden="true"
+              >schedule</span
+            >
+            <p>About an hour</p>
+          </div>
+          <div class="recipe-intro-item">
+            <span class="material-symbols-outlined" aria-hidden="true"
+              >grocery</span
+            >
+            <p id="ingred"></p>
+          </div>
+          <div class="recipe-intro-item">
+            <span class="material-symbols-outlined" aria-hidden="true"
+              >signal_cellular_alt</span
+            >
+            <p>Intermediate</p>
+          </div>
+        </div>
         <div id="recipe-details" class="recipe-tags"></div>
+        <p>
+          Explore recipes from around the world, from comforting everyday
+          favorites to exciting new dishes. Discover ingredients and flavors you
+          love, then follow clear step-by-step instructions to make something
+          delicious at home and share it with the people you love.
+        </p>
+        <div class="recipe-page-actions">
+          <button
+            id="save-recipe-button"
+            class="save-recipe-button"
+            type="button"
+            aria-label="Save recipe"
+            aria-pressed="false"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true"
+              >bookmark</span
+            >
+            Save
+          </button>
+          <button
+            id="print-recipe-button"
+            class="save-recipe-button"
+            type="button"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true"
+              >print</span
+            >
+            Print
+          </button>
+          <button
+            id="share-recipe-button"
+            class="save-recipe-button"
+            type="button"
+            aria-label="Share recipe"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true"
+              >share</span
+            >
+            Share
+          </button>
+        </div>
       </div>
+
       <img id="recipe-intro-img" src="" alt="" />
     </section>
 

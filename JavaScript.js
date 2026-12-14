@@ -29,7 +29,51 @@ function displayRecipes(recipes) {
     const category = document.createElement("span");
     category.className = "recipe-category";
     category.textContent = recipe.strCategory || "Recipe";
-    imageWrap.append(image, category);
+
+    const saveButton = document.createElement("button");
+    saveButton.className = "save-recipe-button";
+    saveButton.type = "button";
+    saveButton.setAttribute("aria-label", "Save recipe");
+    saveButton.setAttribute("aria-pressed", "false");
+
+    const bookmarkIcon = document.createElement("span");
+    bookmarkIcon.className = "material-symbols-outlined";
+    bookmarkIcon.setAttribute("aria-hidden", "true");
+    bookmarkIcon.textContent = "bookmark";
+    saveButton.append(bookmarkIcon);
+
+    const savedAtStart = JSON.parse(
+      localStorage.getItem("savedRecipes") || "[]",
+    );
+    if (savedAtStart.includes(recipe.idMeal)) {
+      saveButton.classList.add("is-saved");
+      saveButton.setAttribute("aria-label", "Remove saved recipe");
+      saveButton.setAttribute("aria-pressed", "true");
+    }
+
+    saveButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const savedRecipes = JSON.parse(
+        localStorage.getItem("savedRecipes") || "[]",
+      );
+      const recipeIndex = savedRecipes.indexOf(recipe.idMeal);
+
+      if (recipeIndex === -1) {
+        savedRecipes.push(recipe.idMeal);
+        saveButton.classList.add("is-saved");
+        saveButton.setAttribute("aria-label", "Remove saved recipe");
+        saveButton.setAttribute("aria-pressed", "true");
+      } else {
+        savedRecipes.splice(recipeIndex, 1);
+        saveButton.classList.remove("is-saved");
+        saveButton.setAttribute("aria-label", "Save recipe");
+        saveButton.setAttribute("aria-pressed", "false");
+      }
+
+      localStorage.setItem("savedRecipes", JSON.stringify(savedRecipes));
+    });
+
+    imageWrap.append(image, category, saveButton);
 
     const info = document.createElement("div");
     info.className = "recipe-info";
@@ -135,15 +179,8 @@ async function getRandomRecipe() {
     });
 
     const description = document.createElement("p");
-    const instructions = (
-      recipe.strInstructions || "A delicious recipe to try."
-    )
-      .replace(/\s+/g, " ")
-      .trim();
     description.textContent =
-      instructions.length > 150
-        ? `${instructions.slice(0, 150).replace(/\s+\S*$/, "")}…`
-        : instructions;
+      "Discover your next favorite recipe, explore global flavors, and get inspired to make something delicious at home.";
 
     const buttons = document.createElement("div");
     buttons.className = "hero-buttons";
