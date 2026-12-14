@@ -38,10 +38,7 @@ a {
   text-decoration: none;
   color: var(--text);
 }
-a:hover {
-  text-decoration: underline;
-  color: var(--link);
-}
+
 /* #endregion */
 
 /* #region header */
@@ -54,7 +51,11 @@ header {
   align-items: center;
   gap: 2rem;
 }
-
+.header-top a {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 2rem;
+  font-weight: 600;
+}
 .search {
   display: flex;
   flex: 1;
@@ -69,11 +70,9 @@ header {
   color: var(--text-muted);
   box-shadow: 0 0.2rem 0.7rem rgb(43 33 24 / 6%);
 }
-
 .search:focus-within {
   border-color: var(--primary);
 }
-
 .search input {
   width: 100%;
   min-width: 0;
@@ -84,19 +83,21 @@ header {
   color: var(--text);
   font: inherit;
 }
-
 .search .material-symbols-outlined {
   color: var(--text-muted);
   font-size: 1.4rem;
   line-height: 1;
 }
-
 header nav {
   display: flex;
   flex-wrap: wrap;
   gap: 1.5rem;
   margin-top: 1.5rem;
   font-size: 1.2rem;
+}
+header nav a:hover {
+  text-decoration: underline;
+  color: var(--link);
 }
 /* #endregion */
 

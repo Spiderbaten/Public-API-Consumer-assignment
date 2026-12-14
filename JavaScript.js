@@ -15,6 +15,9 @@ function displayRecipes(recipes) {
   recipes.slice(0, visibleRecipeCount).forEach((recipe) => {
     const card = document.createElement("article");
     card.className = "recipe-card";
+    card.onclick = function () {
+      window.location.href = `recipe.html?id=${encodeURIComponent(recipe.idMeal)}`;
+    };
 
     const image = document.createElement("img");
     image.src = recipe.strMealThumb;
@@ -149,11 +152,17 @@ async function getRandomRecipe() {
     viewButton.type = "button";
     viewButton.className = "hero-button";
     viewButton.textContent = "View recipe";
+    viewButton.onclick = function () {
+      window.location.href = `recipe.html?id=${encodeURIComponent(recipe.idMeal)}`;
+    };
 
     const anotherButton = document.createElement("button");
     anotherButton.type = "button";
     anotherButton.className = "hero-button hero-button-secondary";
     anotherButton.textContent = "Show another";
+    anotherButton.addEventListener("click", () => {
+      getRandomRecipe();
+    });
 
     buttons.append(viewButton, anotherButton);
     recipeInfo.append(title, details, description, buttons);
