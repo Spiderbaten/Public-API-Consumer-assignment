@@ -54,7 +54,7 @@ header {
 .header-top a {
   font-family: Fraunces, Georgia, serif;
   font-size: 2rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 .search {
   display: flex;
@@ -285,4 +285,30 @@ footer h4 {
 footer p {
   font-size: 0.8rem;
 }
+/* #endregion */
+
+/* #region recipe page intro*/
+.recipe-intro-section {
+  display: flex;
+  flex-wrap: wrap;
+  margin: var(--spacing);
+  gap: var(--spacing);
+  background-color: var(--hero);
+}
+
+.recipe-intro-text {
+  flex: 1 1 18rem;
+  min-width: 0;
+  margin: 2rem var(--spacing);
+}
+
+.recipe-intro-section img {
+  flex: 1.6 1 30rem;
+  min-width: 0;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
 /* #endregion */
