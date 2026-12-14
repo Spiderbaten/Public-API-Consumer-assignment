@@ -343,7 +343,7 @@ footer p {
 .recipe-intro-section {
   display: flex;
   flex-wrap: wrap;
-  margin: var(--spacing);
+  margin: 0 var(--spacing) var(--spacing) var(--spacing);
   gap: var(--spacing);
   background-color: var(--hero);
 }
@@ -419,16 +419,50 @@ footer p {
   background-color: var(--muted);
 }
 
-@media print {
-  header,
-  footer,
-  .recipe-page-actions {
-    display: none;
-  }
+/* #endregion */
 
-  .recipe-intro-section {
-    margin: 0;
-    background: white;
-  }
+/* #region recipe instructions */
+.recipe-methods {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.8fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: var(--spacing);
+  margin: var(--spacing);
+}
+.recipe-methods section {
+  padding: var(--spacing);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  background-color: #fffdfa;
+  box-shadow: 0 0.2rem 0.7rem rgb(43 33 24 / 6%);
+}
+.recipe-methods h2 {
+  margin: 0 0 1rem;
+  font-size: 1.7rem;
+}
+.ingredients-panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ingredients-panel li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.4;
+}
+.ingredients-panel li:last-child {
+  border-bottom: 0;
+}
+.steps-panel ol {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+.steps-panel li {
+  padding: 0 0 1rem 0.5rem;
+  line-height: 1.65;
+}
+.steps-panel li::marker {
+  color: var(--primary);
+  font-weight: 700;
 }
 /* #endregion */

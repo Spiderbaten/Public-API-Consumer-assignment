@@ -48,11 +48,19 @@ async function showRecipe() {
     title.textContent = recipe.strMeal;
 
     const ingred = document.getElementById("ingred");
+    const ingredientList = document.getElementById("ingredient-list");
     let ingredCount = 0;
 
     for (let i = 1; i <= 20; i++) {
-      if (recipe[`strIngredient${i}`]?.trim()) {
+      const ingredient = recipe[`strIngredient${i}`]?.trim();
+
+      if (ingredient) {
         ingredCount++;
+
+        const measure = recipe[`strMeasure${i}`]?.trim();
+        const item = document.createElement("li");
+        item.textContent = measure ? `${measure} ${ingredient}` : ingredient;
+        ingredientList.append(item);
       }
     }
     ingred.textContent = `${ingredCount} ingredients`;
@@ -69,6 +77,17 @@ async function showRecipe() {
     const image = document.getElementById("recipe-intro-img");
     image.src = recipe.strMealThumb;
     image.alt = recipe.strMeal;
+
+    const steps = document.getElementById("recipe-steps");
+    recipe.strInstructions
+      .split(/\r?\n/)
+      .map((step) => step.trim())
+      .filter(Boolean)
+      .forEach((step) => {
+        const item = document.createElement("li");
+        item.textContent = step;
+        steps.append(item);
+      });
   } catch (error) {
     console.error("Could not load the recipe:", error);
   }
