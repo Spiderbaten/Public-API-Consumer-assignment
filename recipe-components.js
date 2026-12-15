@@ -155,19 +155,38 @@ function setupRecipeList(container, button, cardOptions = {}) {
 const favoritesContainer = document.getElementById("favorites-container");
 
 if (favoritesContainer) {
+  const favoritesMessage = document.getElementById("favorites-message");
   const savedRecipes = getSavedRecipeIds();
 
+  if (savedRecipes.length === 0) {
+    favoritesMessage.textContent = "You have no saved recipes yet.";
+  }
+
   async function showFavorites() {
-    for (const id of savedRecipes) {
-      const response = await fetch(`${RECIPE_API_URL}/lookup.php?i=${id}`);
-      if (!response.ok) {
-        continue;
+    let loadedCount = 0;
+
+    try {
+      for (const id of savedRecipes) {
+        const response = await fetch(`${RECIPE_API_URL}/lookup.php?i=${id}`);
+        if (!response.ok) {
+          continue;
+        }
+
+        const data = await response.json();
+        if (data.meals && data.meals.length > 0) {
+          favoritesContainer.append(createRecipeCard(data.meals[0]));
+          loadedCount++;
+        }
       }
 
-      const data = await response.json();
-      if (data.meals && data.meals.length > 0) {
-        favoritesContainer.append(createRecipeCard(data.meals[0]));
+      if (savedRecipes.length > 0 && loadedCount === 0) {
+        favoritesMessage.textContent =
+          "Could not load your saved recipes. Check your connection and try again.";
       }
+    } catch (error) {
+      console.error("Could not load favorite recipes:", error);
+      favoritesMessage.textContent =
+        "Could not load your saved recipes. Check your connection and try again.";
     }
   }
 

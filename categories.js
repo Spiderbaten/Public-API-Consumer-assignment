@@ -103,6 +103,13 @@ async function getCategoryInfo() {
     categoryDescription.textContent = category.strCategoryDescription;
   } catch (error) {
     console.error("Could not load category details:", error);
+    const categoryErrorMessage = document.getElementById(
+      "category-error-message",
+    );
+    if (categoryErrorMessage) {
+      categoryErrorMessage.textContent =
+        "Could not load category details. Check your connection and try again.";
+    }
   }
 }
 

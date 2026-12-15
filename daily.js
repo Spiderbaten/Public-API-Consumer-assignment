@@ -124,6 +124,11 @@ async function displayRandomHeroRecipe() {
     heroImage.alt = recipe.strMeal;
   } catch (error) {
     console.error("Could not load a random hero recipe:", error);
+    const errorMessage = document.createElement("p");
+    errorMessage.className = "page-error";
+    errorMessage.textContent =
+      "Could not load a random recipe. Check your connection and try again.";
+    heroText.append(errorMessage);
   }
 }
 

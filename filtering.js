@@ -1,5 +1,6 @@
 const recipeContainer = document.getElementById("recipe-container");
 const showMoreButton = document.getElementById("show-more-button");
+const recipeErrorMessage = document.getElementById("recipe-error-message");
 const categoryFilter = document.getElementById("category-filter");
 const cuisineFilter = document.getElementById("cuisine-filter");
 const sortFilter = document.getElementById("sort-filter");
@@ -131,9 +132,12 @@ async function getRecipes() {
     );
 
     allRecipes = [];
+    let someRequestsFailed = false;
     results.forEach((result) => {
       if (result.status === "fulfilled") {
         result.value.forEach((recipe) => allRecipes.push(recipe));
+      } else {
+        someRequestsFailed = true;
       }
     });
 
@@ -150,8 +154,17 @@ async function getRecipes() {
     populateFilterOptions(categoryFilter, "strCategory");
     populateFilterOptions(cuisineFilter, "strArea");
     updateRecipeList();
+
+    if (someRequestsFailed && recipeErrorMessage) {
+      recipeErrorMessage.textContent =
+        "Some recipes could not load. Check your connection and try again.";
+    }
   } catch (error) {
     console.error("Error fetching recipes:", error);
+    if (recipeErrorMessage) {
+      recipeErrorMessage.textContent =
+        "Could not load recipes. Check your connection and try again.";
+    }
   }
 }
 

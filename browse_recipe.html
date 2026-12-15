@@ -17,7 +17,7 @@
     />
   </head>
   <body>
-    <header>
+    <header class="browse-header">
       <div class="header-top">
         <a href="index.html">The Kitchen Archive</a>
 
@@ -30,7 +30,7 @@
       </div>
     </header>
 
-    <form class="search" action="browse_recipe.html" method="get">
+    <form class="search browse-search" action="browse_recipe.html" method="get">
       <button class="search-button" type="submit" aria-label="Search">
         <span class="material-symbols-outlined" aria-hidden="true">search</span>
       </button>
@@ -39,6 +39,7 @@
 
     <section id="recipes" class="recipe-section">
       <h2>Recipes A–Z</h2>
+      <p id="recipe-error-message" class="page-error" role="status"></p>
       <div class="recipe-filters">
         <label>
           Category

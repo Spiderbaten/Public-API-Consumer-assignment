@@ -20,6 +20,8 @@ async function showRecipe() {
       );
     }
     if (!mealID) {
+      document.getElementById("recipe-error-message").textContent =
+        "No recipe was selected.";
       return;
     }
 
@@ -101,6 +103,8 @@ async function showRecipe() {
     });
   } catch (error) {
     console.error("Could not load the recipe:", error);
+    document.getElementById("recipe-error-message").textContent =
+      "Could not load this recipe. Check your connection and try again.";
   }
 }
 

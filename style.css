@@ -344,6 +344,12 @@ header nav a:hover {
   grid-column: 1 / -1;
   color: var(--text-muted);
 }
+.page-error {
+  color: var(--primary);
+}
+.page-error:empty {
+  display: none;
+}
 .show-more-button {
   display: block;
   margin: 2rem auto 0;
@@ -572,5 +578,138 @@ footer p {
 .steps-panel li::marker {
   color: var(--primary);
   font-weight: 700;
+}
+/* #endregion */
+
+/* #region responsive layout */
+@media (max-width: 1000px) {
+  .recipe-conteiner {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .recipe-conteiner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .recipe-methods {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  :root {
+    --spacing: 1rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  .recipe-conteiner {
+    grid-template-columns: 1fr;
+  }
+
+  .recipe-intro-section {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .recipe-intro-text {
+    flex-basis: auto;
+    margin: 1rem;
+  }
+
+  .recipe-intro-section img {
+    flex-basis: auto;
+  }
+
+  .recipe-methods {
+    margin: 1rem;
+    gap: 1rem;
+  }
+
+  .recipe-methods section {
+    padding: 1rem;
+  }
+}
+/* #endregion */
+
+/* #region browse header responsiveness */
+.browse-header .header-top nav {
+  justify-content: flex-end;
+  margin-top: 0;
+}
+
+.browse-search {
+  width: min(50%, 48rem);
+}
+
+@media (max-width: 900px) {
+  .browse-header .header-top > a {
+    font-size: 1.6rem;
+  }
+
+  .browse-header nav {
+    gap: 0.8rem 1rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .browse-header .header-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .browse-header .header-top nav {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .browse-search {
+    width: calc(100% - 2rem);
+    margin: 0 auto 1rem;
+  }
+}
+/* #endregion */
+
+/* #region other page headers on small screens */
+@media (max-width: 900px) {
+  header:not(.browse-header) .header-top > a {
+    font-size: 1.7rem;
+  }
+
+  header:not(.browse-header) nav {
+    gap: 0.8rem 1rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 700px) {
+  header:not(.browse-header) .header-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  header:not(.browse-header) .header-top .search {
+    flex: none;
+    width: 100%;
+    margin: 0;
+  }
+
+  header:not(.browse-header) nav {
+    justify-content: flex-start;
+    gap: 0.75rem 1rem;
+  }
+}
+
+@media (max-width: 420px) {
+  header:not(.browse-header) nav {
+    font-size: 0.95rem;
+  }
 }
 /* #endregion */
