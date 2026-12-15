@@ -7,7 +7,10 @@ document.getElementById("print-recipe-button").addEventListener("click", () => {
 
 async function showRecipe() {
   try {
-    if (!mealID && new URLSearchParams(window.location.search).has("daily")) {
+    const searchParams = new URLSearchParams(window.location.search);
+    const isDailyRecipe = searchParams.has("daily");
+
+    if (!mealID && isDailyRecipe) {
       const dailyRecipe = await getDailyRecipe();
       mealID = dailyRecipe.idMeal;
       window.history.replaceState(
@@ -16,15 +19,23 @@ async function showRecipe() {
         `recipe.html?id=${encodeURIComponent(mealID)}`,
       );
     }
-    if (!mealID) return;
+    if (!mealID) {
+      return;
+    }
 
     setupSaveButton(saveRecipeButton, mealID);
 
     const response = await fetch(`${RECIPE_API_URL}/lookup.php?i=${mealID}`);
-    const data = await response.json();
-    const recipe = data.meals?.[0];
+    if (!response.ok) {
+      throw new Error("Could not load this recipe.");
+    }
 
-    if (!recipe) return;
+    const data = await response.json();
+    if (!data.meals || data.meals.length === 0) {
+      throw new Error("Recipe was not found.");
+    }
+
+    const recipe = data.meals[0];
 
     const title = document.getElementById("title");
     title.textContent = recipe.strMeal;
@@ -34,14 +45,24 @@ async function showRecipe() {
     let ingredCount = 0;
 
     for (let i = 1; i <= 20; i++) {
-      const ingredient = recipe[`strIngredient${i}`]?.trim();
+      let ingredient = recipe[`strIngredient${i}`];
+      if (ingredient) {
+        ingredient = ingredient.trim();
+      }
 
       if (ingredient) {
         ingredCount++;
 
-        const measure = recipe[`strMeasure${i}`]?.trim();
+        let measure = recipe[`strMeasure${i}`];
+        if (measure) {
+          measure = measure.trim();
+        }
         const item = document.createElement("li");
-        item.textContent = measure ? `${measure} ${ingredient}` : ingredient;
+        if (measure) {
+          item.textContent = `${measure} ${ingredient}`;
+        } else {
+          item.textContent = ingredient;
+        }
         ingredientList.append(item);
       }
     }
@@ -49,7 +70,12 @@ async function showRecipe() {
 
     const details = document.getElementById("recipe-details");
 
-    [recipe.strArea, recipe.strCategory].filter(Boolean).forEach((detail) => {
+    const recipeDetails = [recipe.strArea, recipe.strCategory];
+    recipeDetails.forEach((detail) => {
+      if (!detail) {
+        return;
+      }
+
       const tag = document.createElement("span");
       tag.className = "hero-tag";
       tag.textContent = detail;
@@ -61,15 +87,18 @@ async function showRecipe() {
     image.alt = recipe.strMeal;
 
     const steps = document.getElementById("recipe-steps");
-    recipe.strInstructions
-      .split(/\r?\n/)
-      .map((step) => step.trim())
-      .filter(Boolean)
-      .forEach((step) => {
-        const item = document.createElement("li");
-        item.textContent = step;
-        steps.append(item);
-      });
+    const instructions = recipe.strInstructions || "";
+    const instructionLines = instructions.split(/\r?\n/);
+    instructionLines.forEach((line) => {
+      const step = line.trim();
+      if (!step) {
+        return;
+      }
+
+      const item = document.createElement("li");
+      item.textContent = step;
+      steps.append(item);
+    });
   } catch (error) {
     console.error("Could not load the recipe:", error);
   }

@@ -1,29 +1,41 @@
-const RECIPE_API_URL = "https://www.themealdb.com/api/json/v1/1";
+function getSavedRecipeIds() {
+  const savedRecipesText = localStorage.getItem("savedRecipes");
+  if (!savedRecipesText) {
+    return [];
+  }
+
+  return JSON.parse(savedRecipesText);
+}
 
 function setSaveButtonState(button, isSaved) {
   button.classList.toggle("is-saved", isSaved);
   button.setAttribute("aria-pressed", String(isSaved));
-  button.setAttribute(
-    "aria-label",
-    isSaved ? "Remove saved recipe" : "Save recipe",
-  );
+
+  if (isSaved) {
+    button.setAttribute("aria-label", "Remove saved recipe");
+  } else {
+    button.setAttribute("aria-label", "Save recipe");
+  }
 }
 
 function setupSaveButton(button, recipeId, stopCardClick = false) {
-  const savedRecipes = () =>
-    JSON.parse(localStorage.getItem("savedRecipes") || "[]");
-
-  setSaveButtonState(button, savedRecipes().includes(recipeId));
+  const savedRecipes = getSavedRecipeIds();
+  setSaveButtonState(button, savedRecipes.includes(recipeId));
 
   button.addEventListener("click", (event) => {
-    if (stopCardClick) event.stopPropagation();
+    if (stopCardClick) {
+      event.stopPropagation();
+    }
 
-    const saved = savedRecipes();
+    const saved = getSavedRecipeIds();
     const index = saved.indexOf(recipeId);
     const isSaved = index === -1;
 
-    if (isSaved) saved.push(recipeId);
-    else saved.splice(index, 1);
+    if (isSaved) {
+      saved.push(recipeId);
+    } else {
+      saved.splice(index, 1);
+    }
 
     localStorage.setItem("savedRecipes", JSON.stringify(saved));
     setSaveButtonState(button, isSaved);
@@ -46,7 +58,13 @@ function createRecipeCard(recipe, options = {}) {
 
   const category = document.createElement("span");
   category.className = "recipe-category";
-  category.textContent = options.categoryLabel || recipe.strCategory || "Recipe";
+  if (options.categoryLabel) {
+    category.textContent = options.categoryLabel;
+  } else if (recipe.strCategory) {
+    category.textContent = recipe.strCategory;
+  } else {
+    category.textContent = "Recipe";
+  }
 
   const saveButton = document.createElement("button");
   saveButton.className = "save-recipe-button";
@@ -76,13 +94,17 @@ function createRecipeCard(recipe, options = {}) {
 
   const tags = document.createElement("div");
   tags.className = "recipe-tags";
-  const tagNames = (recipe.strTags || "")
+  let tagNames = (recipe.strTags || "")
     .split(",")
     .map((tag) => tag.trim())
     .filter(Boolean)
     .slice(0, 3);
 
-  (tagNames.length ? tagNames : ["Homemade"]).forEach((tagName) => {
+  if (tagNames.length === 0) {
+    tagNames = ["Homemade"];
+  }
+
+  tagNames.forEach((tagName) => {
     const tag = document.createElement("span");
     tag.className = "recipe-tag";
     tag.textContent = tagName;
@@ -96,4 +118,58 @@ function createRecipeCard(recipe, options = {}) {
   info.append(title, tags, viewRecipeLabel);
   card.append(imageWrap, info);
   return card;
+}
+
+function displayRecipeCards(container, recipes, options = {}) {
+  container.replaceChildren();
+  recipes.forEach((recipe) => {
+    container.append(createRecipeCard(recipe, options));
+  });
+}
+
+function setupRecipeList(container, button, cardOptions = {}) {
+  let recipes = [];
+  let visibleCount = 12;
+
+  function render() {
+    const recipesToShow = recipes.slice(0, visibleCount);
+    displayRecipeCards(container, recipesToShow, cardOptions);
+    button.hidden = visibleCount >= recipes.length;
+  }
+
+  button.hidden = true;
+  button.addEventListener("click", () => {
+    visibleCount += 12;
+    render();
+  });
+
+  function updateRecipes(newRecipes) {
+    recipes = newRecipes;
+    visibleCount = 12;
+    render();
+  }
+
+  return updateRecipes;
+}
+
+const favoritesContainer = document.getElementById("favorites-container");
+
+if (favoritesContainer) {
+  const savedRecipes = getSavedRecipeIds();
+
+  async function showFavorites() {
+    for (const id of savedRecipes) {
+      const response = await fetch(`${RECIPE_API_URL}/lookup.php?i=${id}`);
+      if (!response.ok) {
+        continue;
+      }
+
+      const data = await response.json();
+      if (data.meals && data.meals.length > 0) {
+        favoritesContainer.append(createRecipeCard(data.meals[0]));
+      }
+    }
+  }
+
+  showFavorites();
 }

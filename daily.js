@@ -1,37 +1,53 @@
-const DAILY_RECIPE_API = "https://www.themealdb.com/api/json/v1/1";
-const DAILY_RECIPE_KEY = "recipeOfTheDay";
-let dailyRecipeRequest;
+const RECIPE_API_URL = "https://www.themealdb.com/api/json/v1/1";
+const DAILY_RECIPE_STORAGE_KEY = "recipeOfTheDay";
+let dailyRecipeRequest = null;
 
 async function getDailyRecipe() {
   const today = new Date().toDateString();
-  const saved = JSON.parse(localStorage.getItem(DAILY_RECIPE_KEY) || "null");
+  const savedText = localStorage.getItem(DAILY_RECIPE_STORAGE_KEY);
+  let saved = null;
 
-  if (saved?.date === today && saved.recipe) return saved.recipe;
+  if (savedText) {
+    saved = JSON.parse(savedText);
+  }
 
-  if (!dailyRecipeRequest) {
-    dailyRecipeRequest = (async () => {
-      const recipe = await getRandomRecipe();
+  if (saved && saved.date === today && saved.recipe) {
+    return saved.recipe;
+  }
 
-      localStorage.setItem(
-        DAILY_RECIPE_KEY,
-        JSON.stringify({ date: today, recipe }),
-      );
-      return recipe;
-    })().finally(() => {
-      dailyRecipeRequest = undefined;
-    });
+  if (dailyRecipeRequest === null) {
+    dailyRecipeRequest = loadAndSaveDailyRecipe(today);
   }
 
   return dailyRecipeRequest;
 }
 
 async function getRandomRecipe() {
-  const response = await fetch(`${DAILY_RECIPE_API}/random.php`);
-  if (!response.ok) throw new Error("Could not load a random recipe.");
+  const response = await fetch(`${RECIPE_API_URL}/random.php`);
+  if (!response.ok) {
+    throw new Error("Could not load a random recipe.");
+  }
 
   const data = await response.json();
-  if (!data.meals?.[0]) throw new Error("No random recipe was returned.");
+  if (!data.meals || data.meals.length === 0) {
+    throw new Error("No random recipe was returned.");
+  }
   return data.meals[0];
+}
+
+async function loadAndSaveDailyRecipe(today) {
+  try {
+    const recipe = await getRandomRecipe();
+    const savedRecipe = {
+      date: today,
+      recipe: recipe,
+    };
+
+    localStorage.setItem(DAILY_RECIPE_STORAGE_KEY, JSON.stringify(savedRecipe));
+    return recipe;
+  } finally {
+    dailyRecipeRequest = null;
+  }
 }
 
 async function setRecipeOfTheDayLinks() {
@@ -48,12 +64,17 @@ async function setRecipeOfTheDayLinks() {
 async function displayRandomHeroRecipe() {
   const heroText = document.querySelector(".hero-text-content");
   const heroImage = document.querySelector(".hero-section img");
-  if (!heroText || !heroImage) return;
+  if (!heroText || !heroImage) {
+    return;
+  }
 
   try {
     const recipe = await getRandomRecipe();
 
-    heroText.querySelector(".hero-recipe-info")?.remove();
+    const oldRecipeInfo = heroText.querySelector(".hero-recipe-info");
+    if (oldRecipeInfo) {
+      oldRecipeInfo.remove();
+    }
 
     const recipeInfo = document.createElement("div");
     recipeInfo.className = "hero-recipe-info";
@@ -63,7 +84,12 @@ async function displayRandomHeroRecipe() {
 
     const details = document.createElement("div");
     details.className = "recipe-tags";
-    [recipe.strArea, recipe.strCategory].filter(Boolean).forEach((detail) => {
+    const detailsToShow = [recipe.strArea, recipe.strCategory];
+    detailsToShow.forEach((detail) => {
+      if (!detail) {
+        return;
+      }
+
       const tag = document.createElement("span");
       tag.className = "hero-tag";
       tag.textContent = detail;
@@ -97,7 +123,7 @@ async function displayRandomHeroRecipe() {
     heroImage.src = recipe.strMealThumb;
     heroImage.alt = recipe.strMeal;
   } catch (error) {
-    console.error("Could not load the recipe of the day:", error);
+    console.error("Could not load a random hero recipe:", error);
   }
 }
 
