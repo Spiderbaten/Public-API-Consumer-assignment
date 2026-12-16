@@ -581,94 +581,78 @@ footer p {
 }
 /* #endregion */
 
-/* #region responsive layout */
+/* #region responsive  */
 @media (max-width: 1000px) {
   .recipe-conteiner {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-
 @media (max-width: 760px) {
   .recipe-conteiner {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
   .recipe-methods {
     grid-template-columns: 1fr;
   }
 }
-
 @media (max-width: 540px) {
   :root {
     --spacing: 1rem;
   }
-
   h2 {
     font-size: 2rem;
   }
-
   .recipe-conteiner {
     grid-template-columns: 1fr;
   }
-
   .recipe-intro-section {
     flex-direction: column;
     gap: 0;
   }
-
   .recipe-intro-text {
     flex-basis: auto;
     margin: 1rem;
   }
-
   .recipe-intro-section img {
     flex-basis: auto;
   }
-
   .recipe-methods {
     margin: 1rem;
     gap: 1rem;
   }
-
   .recipe-methods section {
     padding: 1rem;
   }
 }
 /* #endregion */
 
-/* #region browse header responsiveness */
+/* #region browse header responsive */
 .browse-header .header-top nav {
   justify-content: flex-end;
   margin-top: 0;
 }
-
 .browse-search {
   width: min(50%, 48rem);
 }
-
 @media (max-width: 900px) {
-  .browse-header .header-top > a {
-    font-size: 1.6rem;
+  .browse-header .header-top a {
+    font-size: 1rem;
   }
-
   .browse-header nav {
     gap: 0.8rem 1rem;
     font-size: 1rem;
   }
 }
-
 @media (max-width: 700px) {
   .browse-header .header-top {
     align-items: flex-start;
     flex-direction: column;
     gap: 1rem;
   }
-
   .browse-header .header-top nav {
     justify-content: flex-start;
     width: 100%;
   }
-
   .browse-search {
     width: calc(100% - 2rem);
     margin: 0 auto 1rem;
@@ -676,7 +660,7 @@ footer p {
 }
 /* #endregion */
 
-/* #region other page headers on small screens */
+/* #region headers responsiv */
 @media (max-width: 900px) {
   header:not(.browse-header) .header-top > a {
     font-size: 1.7rem;
